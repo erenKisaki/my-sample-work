@@ -1,0 +1,77 @@
+AUDIO TRANSCRIPT — 06:00–10:00
+Source: AUD-20261207-WA0009.m4a
+Automated transcription (Descript). Names and technical terms may contain recognition errors. The first caption begins 0.429 seconds before the requested interval and is included for context. No speech was transcribed between 08:56.994 and 09:02.113. The final caption crosses 10:00; the portion near the cutoff is included for context.
+
+[06:00–06:03.388] Um, we're not gonna have Scrum today because it's literally just
+[06:03.390–06:05.510] the three of us for right now, so.
+[06:05.633–06:05.850] Yeah.
+[06:06.281–06:06.530] Yeah.
+[06:06.915–06:07.402] Thank you, Jake.
+[06:07.785–06:08.206] You're okay.
+[06:08.374–06:08.573] Yep.
+[06:08.713–06:09.414] Have a good one.
+[06:11.341–06:11.603] All right.
+[06:11.639–06:15.302] So let's, uh, Kranthi, so let's go one step at a time.
+[06:15.307–06:19.759] So the master account, uh, master agreement number name.
+[06:20.414–06:26.780] So yeah, so we have a, a tag column, uh, on the order table.
+[06:27.105–06:27.356] Okay.
+[06:27.659–06:30.838] So you just have to source that data point from tag and then just
+[06:30.838–06:35.780] map it to, um, just, uh, we'll call it like master agreement.
+[06:36.989–06:37.368] Okay.
+[06:37.544–06:40.742] Or mas-master account number, master agreement number, something
+[06:40.742–06:42.084] like that in the response.
+[06:42.662–06:43.125] Okay.
+[06:44.700–06:45.141] I got it.
+[06:45.383–06:49.941] So should we cover the, uh, like, uh, should we cover for the back-end and
+[06:49.941–06:54.097] UI changes also, like, uh, including fixing the currently coming back
+[06:54.098–06:55.717] as, which is coming back as null?
+[06:57.379–06:57.639] Yeah.
+[06:57.640–06:59.604] So I think that's what this ticket is asking.
+[06:59.607–07:03.288] It's to look into why some are coming back as null.
+[07:04.000–07:11.198] But, um, it looks like probably Vikram and maybe Arun did that
+[07:11.200–07:15.491] analysis already, which is why there's that comments column there.
+[07:15.824–07:16.114] Mm-hmm.
+[07:16.288–07:23.069] So we just have to, from the database, just, um, pick those fields.
+[07:23.627–07:23.982] Okay.
+[07:24.251–07:27.618] Um, like that, like two of them come from source details.
+[07:27.625–07:31.953] The, the tag already sits at the top level in the order table.
+[07:32.383–07:32.633] Mm-hmm.
+[07:32.846–07:34.174] So we can pull it from there.
+[07:34.895–07:40.563] Uh, UI label is just how that data is going to be displayed on the UI.
+[07:41.135–07:49.359] So don't feel like, um, you need to go by that naming convention.
+[07:50.063–07:53.466] Um, like just get as, get as close as possible, right?
+[07:53.733–07:54.211] Okay.
+[07:55.208–07:55.770] I got it.
+[07:56.165–08:01.193] And, uh, do we need to, uh, make changes in the DSV Lambdas also?
+[08:02.707–08:10.066] We will need to make changes in the DSV Lambda, um, only if we're adding
+[08:10.832–08:13.839] or removing fields from the response.
+[08:14.745–08:14.885] Okay.
+[08:14.885–08:18.736] Or updating what fields are acceptable in the query string.
+[08:19.738–08:24.358] If any, if these, 'cause I picked up a similar ticket where like
+[08:24.643–08:26.240] I just have to swap out- Mm-hmm.
+[08:26.240–08:27.819] -where the data's being sourced from.
+[08:27.946–08:28.565] Oh, hey, Vikram.
+[08:31.653–08:34.818] Um, yeah, it's, it's just Kranti and I.
+[08:34.957–08:40.616] Like, Zemin popped in for a minute and then she left, and then, um, Natish
+[08:40.634–08:45.727] popped in for a minute and then he left because, like, you said you were busy.
+[08:46.168–08:52.860] Arun's on PTO, so I was just, um, going through the ticket that Kranti picked up,
+[08:53.665–08:55.502] um, just providing some clarification.
+[08:56.502–08:56.994] So
+[09:02.113–09:02.400] Yeah.
+[09:03.035–09:04.923] So anyway, uh, we're, we're re-prompting.
+[09:05.196–09:07.351] So which one we were talking about?
+[09:07.916–09:12.091] Uh, like, uh, doing it changes in that DSV Lambda for- Oh, DSV Lambda.
+[09:12.189–09:17.117] Yeah, we only need the changes in the DSV Lambda for adding or removing any fields
+[09:17.117–09:20.076] from the request response, um, body.
+[09:20.476–09:20.590] Okay.
+[09:20.612–09:24.260] Or if we're changing any allowable query string fields.
+[09:24.728–09:28.692] Um, if it's just change, like, if these fields already exist and it's
+[09:28.692–09:32.423] just changing where it's being sourced from in the database, then we don't
+[09:32.424–09:35.110] need any changes to DSV Lambdas.
+[09:35.979–09:36.494] Okay.
+[09:37.845–09:38.527] Got it.
+[09:39.664–09:41.961] Uh, and I have another data as well.
+[09:42.292–09:47.843] Uh, since I just raised a PR for-- CR for this, uh, d-data transformation Lambda
+[09:47.843–09:53.112] yesterday and found out there is a GitHub, uh, server down, so I don't want to
+[09:53.117–09:58.504] make any, uh, elevations to prod in the g- at the time of Git, uh, Git issues.
+[09:58.701–10:00.868] So I didn't move the, move it to prod. [Caption overlaps the cutoff.]
